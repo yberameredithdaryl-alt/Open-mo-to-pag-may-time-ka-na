@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For You Ateko</title>
+
+    <style>
+        body{
+            background:#ffdce8;
+            font-family: 'Times New Roman', sans-serif;
+            display:flex;
+            justify-content:center;
+            align-items:center;
+            height:100vh;
+            margin:0;
+        }
+
+        .card{
+            background:white;
+            width:700px;
+            padding:40px;
+            border-radius:20px;
+            box-shadow:0 0 20px rgba(0,0,0,.2);
+            text-align:center;
+        }
+
+        h1{
+            color:#ff4f8b;
+        }
+
+        #message{
+            margin-top:20px;
+            font-size:20px;
+            line-height:1.7;
+            white-space:pre-line;
+        }
+
+        button{
+            margin-top:30px;
+            padding:12px 25px;
+            font-size:18px;
+            border:none;
+            border-radius:30px;
+            cursor:pointer;
+            background:#ff4f8b;
+            color:white;
+        }
+
+        button:hover{
+            background:#ff2f75;
+        }
+
+        #choices{
+            display:none;
+            margin-top:20px;
+        }
+
+        #choices button{
+            margin:10px;
+        }
+    </style>
+
+</head>
+
+<body>
+
+<div class="card">
+
+    <h1>💌 For Mikylla</h1>
+
+    <div id="message">
+        Pindutin mo beh ❤️
+    </div>
+
+    <button id="nextBtn">
+        Pindutin mo beh
+    </button>
+
+    <div id="choices">
+
+        <button onclick="yesAnswer()">
+            Yech ❤️
+        </button>
+
+        <button onclick="noAnswer()">
+            Noch 😤
+        </button>
+
+    </div>
+
+</div>
+
+<script>
+
+const messages=[
+
+`Yo, Mikylla.
+
+Alam ko naman na alam mo na kung ano yung nararamdaman ko, pero gusto ko lang talaga sabihin ulit kasi ayoko na rin na kung anu-anong iniisip mo.
+
+Una sa lahat... gusto kita. Like, sobra. Ang tagal na nito at hanggang ngayon ikaw pa rin.
+
+Hindi ko sinasabi lahat ng 'to para i-pressure ka. Wala talaga akong ine-expect na kapalit.`,
+
+`Sa totoo lang, wala akong planong manligaw sa'yo...
+
+Unless ikaw mismo ang magsabi.
+
+Sobrang taas ng respeto ko sa'yo—sa decisions mo, sa oras mo, sa space mo, at kahit sa replies mo.
+
+Kung kailangan mo ng kausap, nandito lang ako.`,
+
+`Isa rin sa pinaka-ayokong mangyari...
+
+Yung mawala yung friendship natin dahil lang sa feelings ko.
+
+Mas natatakot pa ako doon kaysa mareject.`,
+
+`And if there's one thing na gusto kong patunayan...
+
+It's this...`,
+
+`I'VE WAITED FOR YEARS.`,
+
+`Kung hanggang ngayon nandito pa rin ako, ibig sabihin hindi ako nagmamadali.
+
+Hindi mo kailangang suklian yung feelings ko.
+
+Ang gusto ko lang...
+
+Wag kang mag-overthink.`,
+
+`Gusto ko lang maging honest sa nararamdaman ko.
+
+Safe kang maging sarili mo.
+
+Hindi mo kailangang ma-pressure.
+
+Just be yourself.
+
+`,
+
+`NAIINTINDIHAN MO AKO?`
+
+];
+
+let current=-1;
+
+const message=document.getElementById("message");
+const next=document.getElementById("nextBtn");
+const choices=document.getElementById("choices");
+
+next.onclick=function(){
+
+current++;
+
+if(current<messages.length){
+
+message.innerText=messages[current];
+
+}
+
+if(current==messages.length-1){
+
+next.style.display="none";
+choices.style.display="block";
+
+}
+
+}
+
+function yesAnswer(){
+
+message.innerHTML="<h2>❤️ Vewy Good ❤️<br><br>Kiss mo na'ko 😤👉👈</h2>";
+
+choices.style.display="none";
+
+}
+
+function noAnswer(){
+
+message.innerHTML="<h2>😤 Basahin mo ulit sa umpisa.<br><br>O bubugbugin kita.<br><br>(Joke lang BWAHAHAHA)</h2>";
+
+choices.style.display="none";
+
+}
+
+</script>
+
+</body>
+</html>
